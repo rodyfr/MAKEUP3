@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <title>Rody Designer - مصممة مواقع</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body {
+            background: #FFF8F5;
+            font-family: 'Cairo', sans-serif;
+            color: #4A3B47;
+            overflow-x: hidden;
+        }
+
+        .offer-bar {
+            background: linear-gradient(90deg, #8B5A6B, #B76E79);
+            color: #FFF8F5;
+            text-align: center;
+            padding: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .offer-bar span {
+            display: inline-block;
+            animation: slide 15s linear infinite;
+        }
+
+        @keyframes slide {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            animation: hearts 8s linear infinite;
+            opacity: 0.08;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 30%; animation-delay: 2s; font-size: 25px; }
+        .heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(4) { left: 70%; animation-delay: 1s; font-size: 15px; }
+        .heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+        @keyframes hearts {
+            0% { transform: translateY(-100px) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.08; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #B76E79, #8B5A6B, #6D4C5B);
+            padding: 70px 20px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(139, 90, 107, 0.2);
+        }
+
+        .header h1 {
+            color: #FFF8F5;
+            font-size: 52px;
+            font-family: 'Playfair Display', serif;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .header p {
+            color: #F5E6E8;
+            font-size: 18px;
+            margin-top: 8px;
+            font-weight: 300;
+        }
+
+        .section-title {
+            text-align: center;
+            color: #8B5A6B;
+            font-size: 40px;
+            margin: 70px 0 45px 0;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .makeup-section {
+            padding: 80px 8%;
+            background: linear-gradient(180deg, #FFF8F5 0%, #FFFFFF 100%);
+        }
+
+        .makeup-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .makeup-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 6px 20px rgba(183, 110, 121, 0.12);
+            transition: 0.4s ease;
+            border: 1px solid #F5E6E8;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .makeup-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(183, 110, 121, 0.2);
+        }
+
+        .makeup-img {
+            width: 100%;
+            height: 260px;
+            overflow: hidden;
+            background: #F5E6E8;
+            flex-shrink: 0;
+        }
+
+        .makeup-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: 0.4s ease;
+        }
+
+        .makeup-card:hover .makeup-img img {
+            transform: scale(1.05);
+        }
+
+        .makeup-info {
+            padding: 22px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .makeup-info h3 {
+            color: #6D4C5B;
+            font-size: 20px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .makeup-info p {
+            color: #8B6B73;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .makeup-price {
+            color: #B76E79;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #B76E79, #8B5A6B);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 50px;
+            font-size: 16px;
+            cursor: pointer;
+            width: 100%;
+            display: block;
+            text-decoration: none;
+            transition: 0.3s;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            margin-top: auto;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #8B5A6B, #6D4C5B);
+            transform: scale(1.03);
+            box-shadow: 0 8px 20px rgba(139, 90, 107, 0.3);
+        }
+
+        .cta-section {
+            background: linear-gradient(135deg, #F5E6E8, #FFF8F5);
+            width: 85%;
+            max-width: 750px;
+            margin: 90px auto;
+            padding: 60px 40px;
+            border-radius: 30px;
+            text-align: center;
+            box-shadow: 0 15px 50px rgba(183, 110, 121, 0.18);
+            border: 2px solid #F5E6E8;
+        }
+
+        .cta-section h2 {
+            color: #6D4C5B;
+            font-size: 38px;
+            margin-bottom: 22px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+        }
+
+        .cta-section p {
+            color: #8B6B73;
+            font-size: 17px;
+            margin-bottom: 35px;
+            line-height: 1.9;
+        }
+
+        .price-box {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .old-price {
+            color: #B0A0A6;
+            font-size: 28px;
+            margin-bottom: 8px;
+            font-weight: 400;
+        }
+
+        .old-price s {
+            text-decoration-thickness: 2px;
+        }
+
+        .new-price {
+            color: #B76E79;
+            font-size: 65px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -2px;
+            line-height: 1;
+        }
+
+        .save-badge {
+            background: linear-gradient(135deg, #B76E79, #8B5A6B);
+            color: white;
+            display: inline-block;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-size: 15px;
+            font-weight: 600;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 40px 0;
+        }
+
+        .feature {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            padding: 20px 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(183, 110, 121, 0.1);
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            color: #6B4B56;
+            font-size: 15px;
+        }
+
+        .feature:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(183, 110, 121, 0.2);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #B76E79, #8B5A6B);
+            color: white !important;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(183, 110, 121, 0.4);
+            margin-top: 25px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(183, 110, 121, 0.5);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #25D366;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 25px rgba(37,211,102,0.4);
+            text-decoration: none;
+            z-index: 1000;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            padding: 50px 8%;
+            background: white;
+            flex-wrap: wrap;
+        }
+
+        .stat-box {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 700;
+            color: #B76E79;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 8px;
+        }
+
+        .stat-text {
+            font-size: 15px;
+            color: #8B6B73;
+        }
+
+        .footer {
+            background: #6B4B56;
+            color: #ffffff !important;
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 16px;
+            margin-top: 60px;
+        }
+
+        .footer p {
+            color: #ffffff !important;
+            margin: 8px 0;
+            opacity: 0.95;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 { font-size: 38px; }
+            .section-title { font-size: 32px; }
+            .stats-bar {
+                gap: 35px;
+                padding: 40px 5%;
+            }
+            .stat-number {
+                font-size: 32px;
+            }
+            .features {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="hearts">
+        <div class="heart">💖</div>
+        <div class="heart">💕</div>
+        <div class="heart">💗</div>
+        <div class="heart">💓</div>
+        <div class="heart">💖</div>
+    </div>
+
+    <div class="offer-bar">
+        <span>⚡ عرض لفترة محدودة: تصميم موقعك بـ 800 جنيه بدل 1500 + استضافة مجانية لمدة سنة ⚡</span>
+    </div>
+
+    <div class="header">
+        <h1>Rody Designer</h1>
+        <p>بصمم مواقع تبيع وتكسب مش بس شكل حلو</p>
+        <p style="font-size:16px; margin-top:15px;">HTML • CSS • Responsive • Animations</p>
+    </div>
+
+    <div class="stats-bar">
+        <div class="stat-box">
+            <div class="stat-number">+50</div>
+            <div class="stat-text">موقع تم تنفيذه</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">48</div>
+            <div class="stat-text">ساعة تسليم</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">100%</div>
+            <div class="stat-text">عملاء راضيين</div>
+        </div>
+        <div class="stat-box">
+            <div class="stat-number">24/7</div>
+            <div class="stat-text">دعم فني</div>
+        </div>
+    </div>
+
+    <h2 class="section-title">
+        لمسة من الإبداع
+        <span style="display:block; font-size:18px; color:#B76E79; font-weight:300; margin-top:8px; letter-spacing:2px; font-family:'Cairo', sans-serif;">Creative Touch</span>
+    </h2>
+
+    <section class="makeup-section">
+        <h2 class="section-title">MAKEUP & SKIN CARE</h2>
+
+        <div class="makeup-grid">
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="lipstick3.jpg" alt="روج مات فخم">
+                </div>
+                <div class="makeup-info">
+                    <h3>روج مات فخم</h3>
+                    <p>ثبات 12 ساعة • مقاوم للماء</p>
+                    <div class="makeup-price">500 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة الروج المات" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="highlighter.jpg" alt="هايلايتر">
+                </div>
+                <div class="makeup-info">
+                    <h3>هايلايتر</h3>
+                    <p>لمعة طبيعية • للبشرة البيضاء القمحية والسمرا</p>
+                    <div class="makeup-price">640 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة الهايلايتر" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="eyeshadow.jpg" alt="باليت شادو">
+                </div>
+                <div class="makeup-info">
+                    <h3>باليت شادو 12 لون</h3>
+                    <p>ألوان نيود وترابية • بيجمنت قوي</p>
+                    <div class="makeup-price">250 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة الباليت" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="vc.jpg" alt="سيروم فيتامين C">
+                </div>
+                <div class="makeup-info">
+                    <h3>سيروم فيتامين C</h3>
+                    <p>نضارة وتفتيح • للبشرة الحساسة</p>
+                    <div class="makeup-price">320 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة السيروم" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="nails.jpg" alt="طقم مناكير">
+                </div>
+                <div class="makeup-info">
+                    <h3>طقم مناكير 6 ألوان</h3>
+                    <p>ألوان كشمير ونود • ثبات أسبوع</p>
+                    <div class="makeup-price">150 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة طقم المناكير" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+
+            <div class="makeup-card">
+                <div class="makeup-img">
+                    <img src="bodysplash.jpg" alt="بادي سبلاش">
+                </div>
+                <div class="makeup-info">
+                    <h3>بادي سبلاش</h3>
+                    <p>ريحة رقيقة وثابتة • 250ml</p>
+                    <div class="makeup-price">400 جنيه</div>
+                    <a href="https://wa.me/201021528577?text=عايزة البادي سبلاش" class="buy-btn">اطلبي دلوقتي</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="cta-section">
+        <h2>عايزة موقع زي ده لمشروعك؟</h2>
+        <p>
+            بصمملك موقع احترافي خلال 48 ساعة بس<br>
+            هيخلي شغلك يبان بروفيشنال ويجيبلك عملاء أكتر
+        </p>
+
+        <div class="features">
+            <div class="feature">متجاوب 100%</div>
+            <div class="feature">سريع جداً</div>
+            <div class="feature">أنيمشن احترافي</div>
+            <div class="feature">رفع مجاني</div>
+        </div>
+
+        <div class="price-box">
+            <div class="old-price"><s>1500 جنيه</s></div>
+            <div class="new-price">800 جنيه</div>
+            <div style="color: #8B6B73; font-size: 16px; margin-bottom: 25px;">السعر بعد الخصم</div>
+        </div>
+        
+        <a href="https://wa.me/201021528577?text=عايزة اعرف اكتر عن شغلك" target="_blank" class="cta-button">
+            كلميني واتساب نبدأ دلوقتي
+        </a>
+    </div>
+
+    <div class="footer">
+        <p style="font-size:18px; margin-bottom:10px;">Rody Designer © 2026</p>
+        <p>تصميم مواقع احترافية • HTML • CSS • UI/UX 💖</p>
+        <p style="margin-top:15px;">للتواصل: 01021528577</p>
+    </div>
+
+    <a href="https://wa.me/201021528577" target="_blank" class="whatsapp-float">
+        <svg viewBox="0 0 32 32" width="32" height="32" fill="white">
+            <path d="M19.11 17.205c-.372 0-1.088 1.39-1.518 1.39a.63.63 0 0 1-.315-.1c-.802-.402-1.504-.817-2.163-1.447-.545-.516-1.146-1.29-1.46-1.963a.426.426 0 0 1-.073-.215c0-.33.99-.945.99-1.49 0-.143-.73-2.09-.832-2.335-.143-.372-.214-.487-.6-.487-.187 0-.36-.044-.53-.044-.302 0-.53.115-.746.315-.688.645-1.032 1.318-1.06 2.264v.114c-.015.99.472 1.977 1.017 2.78 1.23 1.82 2.506 3.41 4.554 4.34.616.287 2.035.888 2.722.888.382 0 .629-.085.759-.26.207-.374.386-1.605.386-1.883 0-.14.374-.32.445-.455zM16.005 0C7.164 0 0 7.164 0 16.005c0 3.5 1.123 6.745 3.03 9.385L.026 32l6.785-2.926a15.86 15.86 0 0 0 9.194 2.93c8.84 0 16.005-7.164 16.005-16.005C32.01 7.164 24.845 0 16.005 0zm0 29.145c-2.73 0-5.25-.85-7.33-2.305l-.425-.25-4.03 1.74 1.355-3.92-.275-.4A13.09 0 0 1 2.86 16.005C2.86 8.74 2.86 16.005 2.86c7.265 0 13.145 5.88 13.145 0 7.265-5.88 13.14-13.145 13.14z"/>
+        </svg>
+    </a>
+</body>
+</html>
